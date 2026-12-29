@@ -1,0 +1,449 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: "Manrope Variable", sans-serif;
+  color: #fafafa;
+  background: #04060c;
+  --edge: 5vw;
+  --gold: #ebc695;
+}
+body {
+  margin: 0;
+  height: 800dvh;
+  scrollbar-width: none;
+}
+html {
+  scrollbar-width: none;
+  overscroll-behavior: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+main,
+canvas {
+  position: fixed;
+  inset: 0;
+}
+main {
+  user-select: none;
+  touch-action: none;
+}
+canvas {
+  cursor: grab;
+  width: 100%;
+  height: 100%;
+}
+canvas:active {
+  cursor: grabbing;
+}
+header,
+footer,
+.brand,
+button,
+.arrows,
+.tools,
+nav,
+#wave,
+.tag {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  justify-content: space-between;
+  pointer-events: none;
+}
+header {
+  top: 5vh;
+  gap: 36px;
+}
+.brand {
+  margin-right: auto;
+  font-size: 27px;
+  letter-spacing: -1.4px;
+  font-weight: 700;
+  gap: 9px;
+}
+button {
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  justify-content: center;
+  gap: 12px;
+  font: 600 14px "Manrope Variable";
+  padding: 0;
+  pointer-events: auto;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+button:hover {
+  color: var(--gold);
+}
+button svg {
+  width: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+}
+#wave {
+  gap: 3px;
+  height: 24px;
+}
+i {
+  width: 2px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 2px;
+}
+i:nth-child(2) {
+  height: 14px;
+}
+i:nth-child(3) {
+  height: 20px;
+}
+i:nth-child(4) {
+  height: 11px;
+}
+.on i {
+  animation: wave 0.6s infinite alternate;
+}
+.on i:nth-child(even) {
+  animation-delay: -0.4s;
+}
+@keyframes wave {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+section {
+  position: absolute;
+  left: 8vw;
+  top: 49%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.tag {
+  color: var(--gold);
+  font: 600 12px "Manrope Variable";
+  text-transform: uppercase;
+  letter-spacing: 0.21em;
+  gap: 16px;
+}
+.tag:before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+}
+h1 {
+  font-size: min(9.2vw, 17vh);
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -0.075em;
+  margin: 16px 0 22px -0.055em;
+}
+p {
+  font-size: clamp(15px, 1.18vw, 19px);
+  line-height: 1.7;
+  color: #c1c5ce;
+  margin: 0;
+  max-width: min(28vw, 390px);
+  font-weight: 450;
+}
+#explore {
+  margin-top: 36px;
+  padding: 17px 25px;
+  gap: 28px;
+  border-radius: 60px;
+  background: #f7f7f6;
+  color: #101116;
+  font-weight: 700;
+}
+#explore:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+#explore svg {
+  width: 18px;
+  stroke-width: 2;
+}
+footer {
+  bottom: 5.5vh;
+}
+.arrows,
+.tools {
+  gap: 12px;
+}
+.arrows button,
+.tools button,
+#close {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+}
+.tools button {
+  border-color: transparent;
+}
+.arrows button:hover,
+.tools button:hover,
+#close:hover {
+  background: #ffffff19;
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  justify-content: space-between;
+  width: min(48vw, 760px);
+}
+nav:before {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background: #ffffff35;
+  left: 3%;
+  right: 3%;
+}
+nav button {
+  width: clamp(38px, 4vw, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+}
+nav button:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: 0.4s;
+}
+nav button[aria-current]:after {
+  border-color: var(--gold);
+}
+nav button:hover {
+  transform: scale(1.12);
+}
+nav span {
+  position: absolute;
+  bottom: 110%;
+  font-size: 12px;
+  opacity: 0;
+}
+nav button:hover span,
+nav button:focus-visible span {
+  opacity: 1;
+}
+b {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  background-size: cover;
+  box-shadow:
+    inset -5px -3px 7px #000b,
+    0 0 6px black;
+}
+nav button:nth-child(6) b:after {
+  content: "";
+  position: absolute;
+  inset: 36% -31%;
+  border: 2px solid #c9b9a4;
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+dialog {
+  background: #10131bec;
+  color: inherit;
+  border: 1px solid #ffffff29;
+  border-radius: 24px;
+  width: min(90vw, 490px);
+  padding: 42px;
+  backdrop-filter: blur(22px);
+}
+dialog::backdrop {
+  background: #01030999;
+}
+#close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  width: 38px;
+  height: 38px;
+}
+h2 {
+  font-size: 42px;
+  letter-spacing: -2px;
+  margin: 0 0 18px;
+}
+article p {
+  max-width: none;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+dl {
+  margin: 24px 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #fff2;
+  padding: 14px 0;
+  font-size: 14px;
+}
+dd {
+  margin: 0;
+  color: var(--gold);
+}
+a {
+  color: var(--gold);
+}
+small {
+  line-height: 1.7;
+  color: #b4bac6;
+}
+@media (max-aspect-ratio: 1/1) {
+  header {
+    top: 3vh;
+    gap: 20px;
+  }
+  .brand {
+    font-size: 22px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  header button {
+    font-size: 12px;
+    gap: 7px;
+  }
+  section {
+    left: 7vw;
+    top: 53%;
+    transform: none;
+  }
+  h1 {
+    font-size: min(17vw, 9vh);
+    margin: 7px 0 10px;
+  }
+  .tag {
+    font-size: 10px;
+  }
+  p {
+    max-width: 85vw;
+    font-size: min(3.8vw, 1.85vh);
+    line-height: 1.55;
+  }
+  #explore {
+    margin-top: 2vh;
+    padding: 12px 19px;
+    font-size: 13px;
+  }
+  footer {
+    bottom: 3vh;
+    height: 42px;
+  }
+  nav {
+    width: 100%;
+  }
+  nav button {
+    width: min(10vw, 52px);
+  }
+  .arrows {
+    position: absolute;
+    right: 1vw;
+    bottom: 15vh;
+    gap: 7px;
+  }
+  .arrows button,
+  .tools button {
+    width: 38px;
+    height: 38px;
+  }
+  .tools {
+    position: absolute;
+    right: 0;
+    bottom: 45vh;
+  }
+  #full {
+    display: none;
+  }
+  dialog {
+    padding: 30px 22px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  header {
+    top: 2vh;
+  }
+  footer {
+    bottom: 2vh;
+  }
+  section {
+    top: 50%;
+  }
+  h1 {
+    margin: 5px 0;
+  }
+  p {
+    font-size: 12px;
+    max-width: 36vw;
+  }
+  #explore {
+    margin-top: 12px;
+    padding: 9px 16px;
+  }
+  .arrows button,
+  .tools button {
+    width: 34px;
+    height: 34px;
+  }
+  .tag {
+    font-size: 10px;
+  }
+}
+[hidden] {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .arrows {
+    bottom: calc(16vh - 32px);
+  }
+  .tools {
+    bottom: 45vh;
+  }
+  #intro {
+    max-width: min(84vw, 420px);
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  section {
+    top: 51%;
+  }
+  h1 {
+    font-size: 8vh;
+  }
+  #explore {
+    padding: 10px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
